@@ -12,12 +12,11 @@ export class ErrorFilter implements ExceptionFilter {
 
     console.error(exception)
 
-    response.statusMessage = exception.message
     response.status(status).json({
       statusCode: status,
       timestamp: new Date().toISOString(),
       path: request.url,
-      message: exception.message,
+      message: status >= 500 ? 'Internal server error' : exception.message,
     })
   }
 }

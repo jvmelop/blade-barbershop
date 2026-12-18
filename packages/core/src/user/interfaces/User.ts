@@ -5,4 +5,5 @@ export default interface User {
   password?: string
   phone?: string
   isBarber?: boolean
+  professionalId?: number | null
 }

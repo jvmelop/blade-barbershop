@@ -13,7 +13,13 @@ export default class UserSignUp {
     if (existingUser) throw new Error('User already exists')
 
     const encryptedPassword = await this.cripto.encrypt(user.password)
-    const newUser: User = { ...user, password: encryptedPassword, isBarber: false }
+    const newUser: User = {
+      name: user.name,
+      email: user.email,
+      phone: user.phone,
+      password: encryptedPassword,
+      isBarber: false,
+    }
     await this.repo.save(newUser)
   }
 }

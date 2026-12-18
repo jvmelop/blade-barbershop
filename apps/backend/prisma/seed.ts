@@ -19,6 +19,7 @@ async function seed() {
         password: '$2b$10$9LQTRK3LRzIddKYW2C4MTelydFzk5Ys4JoROPajNqvYshhrn1PRa6',
         phone: '11999999999',
         isBarber: true,
+        professionalId: 1,
       },
     ],
   })

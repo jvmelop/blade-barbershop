@@ -4,18 +4,22 @@ import { FC, useState } from 'react'
 import useScheduling from '@/data/hooks/useScheduling'
 import { useRouter } from 'next/navigation'
 import { CurrencyUtils, DateUtils } from '@barbers-blade/core'
+import { useToast } from '../ui/toast/useToast'
 
 export default function Summary() {
   const [loading, setLoading] = useState(false)
   const { dateTime, professional, services, totalPrice, totalDuration, schedule } = useScheduling()
 
   const router = useRouter()
+  const { errorToast } = useToast()
 
   async function finishScheduling() {
     try {
       setLoading(true)
       await schedule()
       router.push('/scheduling/success')
+    } catch (error: any) {
+      errorToast(error?.response?.status === 409 ? 'This time is no longer available. Please choose another time.' : 'Could not complete the booking. Please try again.')
     } finally {
       setLoading(false)
     }

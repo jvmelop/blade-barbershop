@@ -15,7 +15,12 @@ export class UserMiddleware implements NestMiddleware {
       throw new HttpException('Token não informado', 401)
     }
 
-    const payload = jwt.verify(token, process.env.JWT_SECRET!) as User
+    let payload: User
+    try {
+      payload = jwt.verify(token, process.env.JWT_SECRET!) as User
+    } catch {
+      throw new HttpException('Token inválido ou expirado', 401)
+    }
     const user = await this.repo.searchByEmail(payload.email!)
 
     if (!user) {

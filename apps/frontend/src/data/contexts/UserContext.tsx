@@ -100,6 +100,7 @@ function getState(): { token: string; user: User } | null {
         name: decoded.name,
         email: decoded.email,
         isBarber: decoded.isBarber,
+        professionalId: decoded.professionalId,
       },
     }
   } catch (error) {

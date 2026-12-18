@@ -12,8 +12,8 @@ export default function useMySchedules() {
   const loadSchedules = useCallback(async () => {
     if (!user) return
     const dtString = date.toISOString().slice(0, 10)
-    const _schedules = user.isBarber
-      ? ((await httpGet(`scheduling/professional/${user.id}/${dtString}`)) as Schedule[])
+    const _schedules = user.isBarber && user.professionalId
+      ? ((await httpGet(`scheduling/professional/${user.professionalId}/${dtString}`)) as Schedule[])
       : ((await httpGet(`scheduling/user/${user.id}/${dtString}`)) as Schedule[])
     setSchedules(_schedules)
   }, [httpGet, user, date])
