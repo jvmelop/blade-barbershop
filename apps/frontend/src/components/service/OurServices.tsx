@@ -21,7 +21,7 @@ export default function OurServices() {
         secondary="Sharp hair, lumberjack beard and biker hands, all to the sound of heavy rock!"
       />
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">
-        {([] || services).map((service: Service) => (
+        {services.map((service: Service) => (
           <ServiceItem key={service.id} service={service} onClick={startScheduling} />
         ))}
       </div>
