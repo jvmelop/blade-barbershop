@@ -81,9 +81,18 @@ export default function UserForm() {
 
     try {
       await signUp({ name, email, password, phone })
-      successToast('Successfully registered!')
     } catch (err) {
       errorToast((err as any)?.response?.data?.message ?? '')
+      return
+    }
+
+    successToast('Successfully registered!')
+    try {
+      await signIn({ email, password })
+    } catch {
+      setMode('signIn')
+      setPassword('')
+      errorToast('Your account was created, but automatic sign-in failed. Please sign in.')
     }
   }
 
