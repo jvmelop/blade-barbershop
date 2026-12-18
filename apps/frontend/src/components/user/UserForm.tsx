@@ -36,10 +36,12 @@ export default function UserForm() {
     Object.keys(errors).forEach((key) => {
       errorToast(errors[key as keyof FieldErrors]!)
     })
+    // errorToast only dispatches to module-level toast state, so its changing identity does not affect this effect.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- Show validation messages only when the errors change.
   }, [errors])
 
   function validateSignUpField() {
-    let errors: FieldErrors = {}
+    const errors: FieldErrors = {}
 
     if (!name) {
       errors.name = 'Name is mandatory'
@@ -165,7 +167,7 @@ export default function UserForm() {
             <div className="flex gap-5 justify-center text-sm">
               {mode === 'signIn' ? (
                 <button onClick={() => setMode('signUp')} className="text-zinc-300 hover:text-white">
-                  Still don't have an account? Sign up!
+                  Still don&apos;t have an account? Sign up!
                 </button>
               ) : (
                 <button onClick={() => setMode('signIn')} className="text-zinc-300 hover:text-white">

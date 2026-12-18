@@ -87,7 +87,7 @@ export function SchedulingProvider({ children }: { children: React.ReactNode }) 
         const dtString = dateTime.toISOString().slice(0, 10)
         const busyTimes = await httpGet<string[]>(`scheduling/busy-times/${professional!.id}/${dtString}`)
         return busyTimes ?? []
-      } catch (e) {
+      } catch {
         return []
       }
     },

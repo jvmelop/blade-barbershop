@@ -1,3 +1,7 @@
 {
-  "extends": ["@barbers-blade/eslint-config"]
+  "root": true,
+  "extends": ["../../.eslintrc.json"],
+  "rules": {
+    "prettier/prettier": ["error", { "endOfLine": "auto" }]
+  }
 }

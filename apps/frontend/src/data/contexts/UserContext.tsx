@@ -103,7 +103,7 @@ function getState(): { token: string; user: User } | null {
         professionalId: decoded.professionalId,
       },
     }
-  } catch (error) {
+  } catch {
     cookie.remove(cookieName)
     return null
   }

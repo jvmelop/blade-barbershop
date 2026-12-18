@@ -19,7 +19,11 @@ export default function Summary() {
       await schedule()
       router.push('/scheduling/success')
     } catch (error: any) {
-      errorToast(error?.response?.status === 409 ? 'This time is no longer available. Please choose another time.' : 'Could not complete the booking. Please try again.')
+      errorToast(
+        error?.response?.status === 409
+          ? 'This time is no longer available. Please choose another time.'
+          : 'Could not complete the booking. Please try again.'
+      )
     } finally {
       setLoading(false)
     }
