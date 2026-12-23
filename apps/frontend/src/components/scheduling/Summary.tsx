@@ -4,6 +4,7 @@ import { FC, useState } from 'react'
 import useScheduling from '@/data/hooks/useScheduling'
 import { useRouter } from 'next/navigation'
 import { CurrencyUtils, DateUtils } from '@barbers-blade/core'
+import DemoNotice from '@/components/shared/DemoNotice'
 import { useToast } from '../ui/toast/useToast'
 
 export default function Summary() {
@@ -84,7 +85,8 @@ export default function Summary() {
         <span className="text-xs uppercase text-zinc-400">Total Value</span>
         <span className=" text-yellow-400 font-semibold">{CurrencyUtils.formatCurrency(totalPrice())}</span>
       </div>
-      <div className="p-5">
+      <div className="flex flex-col gap-3 p-5">
+        <DemoNotice />
         <button
           className={`flex justify-center items-center text-sm font-semibold ${finishAllowed() ? 'bg-yellow-400' : 'bg-zinc-600'} text-zinc-900 w-full py-3 rounded-lg`}
           disabled={!finishAllowed()}

@@ -33,6 +33,8 @@ This is a **monorepo** built with **Turborepo** featuring:
 
 ## 🛠️ Tech Stack
 
+See the [deployment guide](DEPLOYMENT.md) for the public Netlify and Railway demo setup.
+
 ### Backend
 
 - **NestJS**: Node.js framework for scalable server-side applications

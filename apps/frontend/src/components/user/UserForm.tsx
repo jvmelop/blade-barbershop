@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { PhoneUtils } from '@barbers-blade/core'
 import useUser from '@/data/hooks/useUser'
 import Logo from '@/components/shared/Logo'
+import DemoNotice from '@/components/shared/DemoNotice'
 import Image from 'next/image'
 import { useToast } from '../ui/toast/useToast'
 
@@ -117,6 +118,7 @@ export default function UserForm() {
           "
       >
         <Logo />
+        <DemoNotice />
         <div className="flex flex-col w-1/5 gap-5">
           <div className="flex flex-col gap-4 rounded">
             {mode === 'signUp' && (
