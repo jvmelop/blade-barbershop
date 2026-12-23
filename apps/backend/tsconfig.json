@@ -9,7 +9,10 @@
     "target": "ES2021",
     "rootDir": "./",
     "outDir": "./dist",
-    "baseUrl": "./",
+    "paths": {
+      "src/*": ["./src/*"]
+    },
+    "types": ["node", "jest"],
     "incremental": true,
     "strictBindCallApply": false,
     "forceConsistentCasingInFileNames": false,
