@@ -10,17 +10,17 @@
   "devDependencies": {
     "@barbers-blade/eslint-config": "*",
     "@barbers-blade/typescript-config": "*",
-    "@turbo/gen": "^1.12.4",
+    "@turbo/gen": "^2.11.17",
     "@types/eslint": "^8.56.5",
     "@types/node": "^20.11.24",
-    "@types/react": "^18.2.61",
-    "@types/react-dom": "^18.2.19",
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "~19.3.0",
     "eslint": "^8.57.0",
     "typescript": "^5.3.3"
   },
   "dependencies": {
     "@barbers-blade/core": "*",
     "@typescript-eslint/eslint-plugin": "^8.8.0",
-    "react": "^18.2.0"
+    "react": "19.3.0"
   }
 }

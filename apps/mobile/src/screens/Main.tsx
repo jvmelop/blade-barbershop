@@ -1,4 +1,6 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
+import { useIsFocused } from '@react-navigation/native'
+import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Home from './Home'
 import Scheduling from './Scheduling'
@@ -12,6 +14,12 @@ type Props = {
 
 const Tab = createBottomTabNavigator()
 
+function UnmountOnBlur({ children }: { children: ReactNode }) {
+  const isFocused = useIsFocused()
+
+  return isFocused ? children : null
+}
+
 export default function Main({ navigation }: Props) {
   function tab(name: string, component: any, label: string, icon: string) {
     return (
@@ -19,7 +27,6 @@ export default function Main({ navigation }: Props) {
         name={name}
         component={component}
         options={{
-          unmountOnBlur: true,
           tabBarIcon: ({ focused }) => (
             <View style={styles.tabScreen}>
               <Icon name={icon as any} size={24} color={focused ? '#29A7EA' : '#9DA2AE'} />
@@ -41,6 +48,7 @@ export default function Main({ navigation }: Props) {
   return (
     <Tab.Navigator
       initialRouteName="Home"
+      screenLayout={({ children }) => <UnmountOnBlur>{children}</UnmountOnBlur>}
       screenOptions={{
         headerShown: false,
         tabBarShowLabel: false,
