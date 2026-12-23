@@ -1,4 +1,5 @@
 'use client'
+import axios from 'axios'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { PhoneUtils } from '@barbers-blade/core'
@@ -12,6 +13,28 @@ type FieldErrors = {
   name?: string
   email?: string
   phone?: string
+}
+
+function getRequestErrorMessage(error: unknown): string {
+  if (axios.isAxiosError<{ message?: unknown }>(error)) {
+    const message = error.response?.data?.message
+
+    if (typeof message === 'string' && message.trim()) return message
+
+    if (Array.isArray(message)) {
+      const messages = message.filter((item): item is string => typeof item === 'string' && item.trim().length > 0)
+      if (messages.length) return messages.join(' ')
+    }
+
+    if (error.response) {
+      const { status, statusText } = error.response
+      return statusText ? `Request failed (${status} ${statusText}).` : `Request failed (${status}).`
+    }
+
+    return 'Unable to reach the server. Please try again.'
+  }
+
+  return 'An unexpected error occurred. Please try again.'
 }
 
 export default function UserForm() {
@@ -75,7 +98,7 @@ export default function UserForm() {
         await signIn({ email, password })
         cleanForm()
       } catch (err) {
-        errorToast((err as any)?.response?.data?.message ?? '')
+        errorToast(getRequestErrorMessage(err))
       }
       return
     }
@@ -85,7 +108,7 @@ export default function UserForm() {
     try {
       await signUp({ name, email, password, phone })
     } catch (err) {
-      errorToast((err as any)?.response?.data?.message ?? '')
+      errorToast(getRequestErrorMessage(err))
       return
     }
 
