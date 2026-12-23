@@ -13,6 +13,7 @@
     "@types/js-cookie": "^3.0.6",
     "@types/react": "~19.3.0",
     "@types/react-dom": "~19.3.0",
+    "jest": "30.4.2",
     "prettier": "^3.3.3",
     "turbo": "^2.0.9",
     "typescript": "^5.4.5"
@@ -27,45 +28,37 @@
   ],
   "overrides": {
     "postcss": "8.5.35",
-    "esbuild": "0.28.2",
     "@expo/fingerprint": {
       "minimatch": "11.0.22"
     },
     "@jest/reporters@^30.0.0": {
       ".": "30.4.1",
-      "glob": "14.0.6"
+      "glob": "14.0.6",
+      "minimatch": "11.0.22"
     },
     "@jest/expect@^30.0.0": "30.4.1",
     "@jest/globals@^30.0.0": "30.4.1",
     "@jest/transform@^30.0.0": "30.4.1",
-    "babel-jest@^30.0.0": "30.4.1",
     "jest-circus@^30.0.0": "30.4.2",
     "jest-config@^30.0.0": {
       ".": "30.4.2",
-      "glob": "14.0.6"
-    },
-    "jest-runtime@^30.0.0": {
-      ".": "30.4.2",
-      "glob": "14.0.6"
-    },
-    "jest-runner@^30.0.0": "30.4.2",
-    "jest-snapshot@^30.0.0": "30.4.1",
-    "test-exclude@^7.0.0": {
       "glob": "14.0.6",
       "minimatch": "11.0.22"
     },
-    "parse5": "8.1.1",
-    "plist": "5.0.1"
+    "jest-runtime@^30.0.0": {
+      ".": "30.4.2",
+      "glob": "14.0.6",
+      "minimatch": "11.0.22"
+    },
+    "jest-runner@^30.0.0": "30.4.2",
+    "jest-snapshot@^30.0.0": "30.4.1"
   },
   "resolutions": {
     "postcss": "8.5.35",
-    "esbuild": "0.28.2",
     "**/@expo/fingerprint/minimatch": "11.0.22",
     "@jest/expect": "30.4.1",
     "@jest/globals": "30.4.1",
     "@jest/reporters": "30.4.1",
-    "@jest/transform": "30.4.1",
-    "babel-jest": "30.4.1",
     "jest-circus": "30.4.2",
     "jest-config": "30.4.2",
     "jest-runtime": "30.4.2",
@@ -74,16 +67,12 @@
     "@jest/reporters/glob": "14.0.6",
     "jest-config/glob": "14.0.6",
     "jest-runtime/glob": "14.0.6",
-    "test-exclude/glob": "14.0.6",
-    "test-exclude/minimatch": "11.0.22",
     "@jest/expect/minimatch": "11.0.22",
     "@jest/reporters/minimatch": "11.0.22",
     "jest-circus/minimatch": "11.0.22",
     "jest-config/minimatch": "11.0.22",
     "jest-expo/minimatch": "11.0.22",
-    "jest-runtime/minimatch": "11.0.22",
-    "parse5": "8.1.1",
-    "plist": "5.0.1"
+    "jest-runtime/minimatch": "11.0.22"
   },
   "dependencies": {
     "@typescript-eslint/eslint-plugin": "^8.8.0",
