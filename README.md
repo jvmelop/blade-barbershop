@@ -4,6 +4,21 @@ A modern, full-stack barbershop management system built with cutting-edge techno
 
 Screenshots on the bottom of this readme.
 
+## 🌐 Public Demo
+
+- **Web app:** [bladebarbershopapp.netlify.app](https://bladebarbershopapp.netlify.app/)
+- **API health check:** [blade-barbershop-production.up.railway.app/health](https://blade-barbershop-production.up.railway.app/health)
+- **Deployment guide:** [DEPLOYMENT.md](DEPLOYMENT.md)
+
+The web app is hosted on Netlify. The NestJS API and PostgreSQL database run on Railway. The Expo mobile app is included in this repository but is not part of the public web demo.
+
+### Demo barber account
+
+- **Email:** `jhonny@barbersblade.app`
+- **Password:** `#Senha123`
+
+The demo uses shared data. The barber account can view customer contact details and cancel appointments assigned to that barber. Use fictional contact details when creating an account or booking an appointment.
+
 ## 🚀 Features
 
 - **User Authentication**: Secure JWT-based authentication system
