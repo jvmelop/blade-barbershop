@@ -6,11 +6,10 @@ import Home from './Home'
 import Scheduling from './Scheduling'
 import User from './User'
 import Icon from '../components/shared/Icon'
-import { NativeStackNavigationProp } from '@react-navigation/native-stack'
+import type { NativeStackScreenProps } from '@react-navigation/native-stack'
+import type { RootStackParamList } from '../navigation/types'
 
-type Props = {
-  navigation: NativeStackNavigationProp<{ Main: undefined }, 'Main'>
-}
+type Props = NativeStackScreenProps<RootStackParamList, 'Main'>
 
 const Tab = createBottomTabNavigator()
 

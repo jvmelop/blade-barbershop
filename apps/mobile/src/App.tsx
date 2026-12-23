@@ -1,4 +1,5 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
+import type { RootStackParamList } from './navigation/types'
 import { UserProvider } from './data/contexts/UserContext'
 import { SchedulingProvider } from './data/contexts/SchedulingContext'
 import { NavigationContainer } from '@react-navigation/native'
@@ -7,7 +8,7 @@ import Main from './screens/Main'
 import Summary from './screens/Summary'
 import React from 'react'
 
-const Stack = createNativeStackNavigator()
+const Stack = createNativeStackNavigator<RootStackParamList>()
 
 export default function App() {
   return (

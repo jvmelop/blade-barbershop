@@ -1,11 +1,10 @@
 import { StyleSheet, Text, Pressable, View } from 'react-native'
 import { CurrencyUtils, DateUtils } from '@barbers-blade/core'
 import useScheduling from '../data/hooks/useScheduling'
-import { NativeStackNavigationProp } from '@react-navigation/native-stack'
+import type { NativeStackScreenProps } from '@react-navigation/native-stack'
+import type { RootStackParamList } from '../navigation/types'
 
-type Props = {
-  navigation: NativeStackNavigationProp<{ Home: undefined }, 'Home'>
-}
+type Props = Pick<NativeStackScreenProps<RootStackParamList, 'Summary'>, 'navigation'>
 
 export default function Summary({ navigation }: Props) {
   const { dateTime: date, professional, services, totalDuration, totalPrice, schedule } = useScheduling()
@@ -39,7 +38,7 @@ export default function Summary({ navigation }: Props) {
           style={styles.button}
           onPress={async () => {
             await schedule()
-            navigation.navigate('Home')
+            navigation.popTo('Main', { screen: 'Home' })
           }}
         >
           <Text style={styles.buttonText}>Finish Scheduling</Text>
